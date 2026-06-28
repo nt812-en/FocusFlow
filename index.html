@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="FocusFlow — a calm, ADHD-friendly focus companion that breaks daunting tasks into gentle micro-steps, paces your breathing, and tracks time without panic."
+    />
+    <meta name="theme-color" content="#faf9f5" />
+    <link rel="icon" type="image/svg+xml" href="/FocusFlow/favicon.svg" />
+    <title>FocusFlow — focus · balance · you</title>
+
+    <!--
+      No-flash theme: apply the user's saved sensory preferences (palette, light/
+      dark, motion, text size) to <html> BEFORE React mounts, so a returning user
+      never sees a flash of the wrong theme — jarring for sensitive eyes.
+    -->
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem("focusflow:v2");
+          var s = (raw && JSON.parse(raw).settings) || {};
+          var el = document.documentElement;
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          el.setAttribute("data-theme", s.theme || (prefersDark ? "dark" : "light"));
+          el.setAttribute("data-palette", s.palette || "sage");
+          el.setAttribute("data-text-scale", s.textScale || "default");
+          el.setAttribute("data-motion", s.motion || "system");
+        } catch (e) {}
+      })();
+    </script>
+
+    <!--
+      Fonts: Cormorant Garamond (warm serif display) + Inter (humanist body).
+      The serif/sans split gives a literary, considered, non-corporate voice.
+      A calm voice lowers the perceived "stakes" of a task, which reduces the
+      activation energy needed to start (anti task-paralysis).
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/FocusFlow/assets/index-ByJ3-W9Y.js"></script>
+    <link rel="stylesheet" crossorigin href="/FocusFlow/assets/index-D2vSw3e0.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
