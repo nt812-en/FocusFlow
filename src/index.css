@@ -1,0 +1,270 @@
+/*
+ * index.css — FocusFlow base layer
+ *
+ * NEURODIVERGENT RATIONALE:
+ * 1. Theme tokens live as CSS variables so the light/dark calm themes + the four
+ *    calming palettes swap instantly (no React re-render flicker, which can be
+ *    jarring). MODE (light/dark) sets the neutral surfaces & ink; PALETTE sets
+ *    the three accent hues. They compose cleanly: a mode block never touches an
+ *    accent, a palette block never touches a surface.
+ * 2. The DARK theme uses WARM, LOW-BLUE dark surfaces (#1f1e1b / #181715), never
+ *    pure black — reduces blue-light strain during late-night focus sessions.
+ * 3. `prefers-reduced-motion` AND an explicit user motion preference are both
+ *    honored — the breathing background, confetti, and screen-shake are calm by
+ *    design but some users find any motion distracting or nauseating.
+ * 4. `:focus-visible` rings are always generous and high-contrast for full
+ *    keyboard operability. An optional larger text scale aids readability.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── MODE: neutral surfaces + ink (light) ──────────────────────────────── */
+  :root,
+  [data-theme="light"] {
+    --c-canvas: 250 249 245; /* #faf9f5 warm cream */
+    --c-surface-soft: 245 240 232; /* #f5f0e8 */
+    --c-surface-card: 239 233 222; /* #efe9de */
+    --c-surface-raised: 255 255 255;
+    --c-hairline: 230 223 216; /* #e6dfd8 */
+
+    --c-ink: 20 20 19; /* #141413 warm off-black */
+    --c-body: 61 61 58; /* #3d3d3a */
+    --c-muted: 108 106 100; /* #6c6a64 */
+    --c-on-accent: 255 255 255;
+
+    /* Default accents = Sage Garden (light). Overridden by [data-palette]. */
+    --c-sage: 156 184 166;
+    --c-sage-deep: 111 145 128;
+    --c-sage-soft: 222 232 226;
+    --c-lavender: 185 179 214;
+    --c-lavender-deep: 138 130 181;
+    --c-lavender-soft: 230 227 240;
+    --c-sand: 232 201 160;
+    --c-sand-deep: 205 160 106;
+    --c-sand-soft: 244 233 217;
+
+    color-scheme: light;
+  }
+
+  /* ── MODE: neutral surfaces + ink (dark) ───────────────────────────────── */
+  [data-theme="dark"] {
+    --c-canvas: 24 23 21; /* #181715 */
+    --c-surface-soft: 31 30 27; /* #1f1e1b */
+    --c-surface-card: 37 35 32; /* #252320 */
+    --c-surface-raised: 43 41 37;
+    --c-hairline: 56 53 48;
+
+    --c-ink: 245 243 237; /* warm off-white */
+    --c-body: 198 194 186;
+    --c-muted: 154 150 142;
+    --c-on-accent: 24 23 21;
+
+    color-scheme: dark;
+  }
+
+  /* ── PALETTE: Sage Garden ──────────────────────────────────────────────── */
+  [data-palette="sage"] {
+    --c-sage: 156 184 166;
+    --c-sage-deep: 111 145 128;
+    --c-sage-soft: 222 232 226;
+    --c-lavender: 185 179 214;
+    --c-lavender-deep: 138 130 181;
+    --c-lavender-soft: 230 227 240;
+    --c-sand: 232 201 160;
+    --c-sand-deep: 205 160 106;
+    --c-sand-soft: 244 233 217;
+  }
+  [data-palette="sage"][data-theme="dark"] {
+    --c-sage: 142 178 158;
+    --c-sage-deep: 175 205 188;
+    --c-sage-soft: 44 56 50;
+    --c-lavender: 178 171 214;
+    --c-lavender-deep: 197 191 230;
+    --c-lavender-soft: 50 47 64;
+    --c-sand: 224 190 146;
+    --c-sand-deep: 233 205 168;
+    --c-sand-soft: 56 48 38;
+  }
+
+  /* ── PALETTE: Coastal Calm (ocean blue / slate / sandy beige) ──────────── */
+  [data-palette="coastal"] {
+    --c-sage: 150 186 204;
+    --c-sage-deep: 92 138 166;
+    --c-sage-soft: 214 230 238;
+    --c-lavender: 168 178 206;
+    --c-lavender-deep: 110 122 158;
+    --c-lavender-soft: 224 228 240;
+    --c-sand: 226 206 176;
+    --c-sand-deep: 192 162 120;
+    --c-sand-soft: 242 234 222;
+  }
+  [data-palette="coastal"][data-theme="dark"] {
+    --c-sage: 138 178 200;
+    --c-sage-deep: 178 206 222;
+    --c-sage-soft: 36 48 56;
+    --c-lavender: 160 172 204;
+    --c-lavender-deep: 196 204 228;
+    --c-lavender-soft: 40 44 58;
+    --c-sand: 222 196 160;
+    --c-sand-deep: 234 212 184;
+    --c-sand-soft: 52 46 36;
+  }
+
+  /* ── PALETTE: Lavender Dusk (violet / dusty rose / soft sage) ──────────── */
+  [data-palette="lavender"] {
+    --c-sage: 178 168 210;
+    --c-sage-deep: 130 116 174;
+    --c-sage-soft: 230 226 242;
+    --c-lavender: 206 178 196;
+    --c-lavender-deep: 160 122 148;
+    --c-lavender-soft: 240 230 238;
+    --c-sand: 170 192 178;
+    --c-sand-deep: 120 150 130;
+    --c-sand-soft: 228 236 230;
+  }
+  [data-palette="lavender"][data-theme="dark"] {
+    --c-sage: 180 170 214;
+    --c-sage-deep: 202 194 232;
+    --c-sage-soft: 48 44 62;
+    --c-lavender: 200 168 190;
+    --c-lavender-deep: 220 196 214;
+    --c-lavender-soft: 56 46 54;
+    --c-sand: 158 188 170;
+    --c-sand-deep: 192 214 200;
+    --c-sand-soft: 40 52 44;
+  }
+
+  /* ── PALETTE: Warm Dawn (muted clay / apricot / dusty lilac) ───────────── */
+  [data-palette="dawn"] {
+    --c-sage: 208 158 146;
+    --c-sage-deep: 168 110 98;
+    --c-sage-soft: 240 222 216;
+    --c-lavender: 232 196 158;
+    --c-lavender-deep: 198 152 104;
+    --c-lavender-soft: 246 234 220;
+    --c-sand: 188 176 204;
+    --c-sand-deep: 138 124 166;
+    --c-sand-soft: 232 228 240;
+  }
+  [data-palette="dawn"][data-theme="dark"] {
+    --c-sage: 210 158 146;
+    --c-sage-deep: 228 188 178;
+    --c-sage-soft: 56 44 40;
+    --c-lavender: 224 188 150;
+    --c-lavender-deep: 236 210 180;
+    --c-lavender-soft: 54 46 36;
+    --c-sand: 184 172 206;
+    --c-sand-deep: 206 198 226;
+    --c-sand-soft: 50 46 60;
+  }
+
+  /* ── PALETTE: Midnight (warm charcoal · sage & gold) ───────────────────────
+     Built for the dark MODE: a luminous celadon sage primary with warm gold &
+     amber highlights over the existing warm near-black surfaces — a calm,
+     sophisticated "operating system at night" feel. A muted light variant is
+     defined too so the palette never breaks if paired with the light theme. */
+  [data-palette="midnight"] {
+    --c-sage: 122 150 122;
+    --c-sage-deep: 84 110 86;
+    --c-sage-soft: 220 230 220;
+    --c-lavender: 192 162 104;
+    --c-lavender-deep: 148 120 70;
+    --c-lavender-soft: 238 230 214;
+    --c-sand: 206 168 110;
+    --c-sand-deep: 166 130 78;
+    --c-sand-soft: 240 230 214;
+  }
+  [data-palette="midnight"][data-theme="dark"] {
+    --c-sage: 158 184 150;
+    --c-sage-deep: 190 210 180;
+    --c-sage-soft: 42 52 42;
+    --c-lavender: 206 176 116;
+    --c-lavender-deep: 226 200 152;
+    --c-lavender-soft: 54 48 36;
+    --c-sand: 214 180 124;
+    --c-sand-deep: 230 204 162;
+    --c-sand-soft: 52 46 36;
+  }
+
+  * {
+    border-color: rgb(var(--c-hairline));
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Optional larger text for readability (a customization accommodation). */
+  html[data-text-scale="large"] {
+    font-size: 112.5%;
+  }
+
+  body {
+    margin: 0;
+    background-color: rgb(var(--c-canvas));
+    color: rgb(var(--c-body));
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.6s ease, color 0.6s ease;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3 {
+    color: rgb(var(--c-ink));
+    font-weight: 500;
+  }
+
+  /* Generous, high-contrast focus ring for keyboard users. */
+  :focus-visible {
+    outline: 3px solid rgb(var(--c-sage-deep));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: rgb(var(--c-sage) / 0.4);
+  }
+}
+
+@layer utilities {
+  .font-serif-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* Quiet, themed scrollbars (less visual noise). */
+  .calm-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--c-hairline)) transparent;
+  }
+  .calm-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .calm-scroll::-webkit-scrollbar-thumb {
+    background: rgb(var(--c-hairline));
+    border-radius: 999px;
+  }
+
+  /* Honor BOTH the OS setting and an explicit in-app "reduced" choice. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  [data-motion="reduced"] *,
+  [data-motion="reduced"] *::before,
+  [data-motion="reduced"] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
